@@ -1,0 +1,277 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-champagne: #f9f7f2;
+  --bg-soft: #f3ede4;
+  --text-charcoal: #2d2d2d;
+  --text-muted: #6a625a;
+  --accent-clay: #c18c72;
+  --accent-cream: #efe6d8;
+  --card: rgba(255, 255, 255, 0.68);
+  --stroke: rgba(45, 45, 45, 0.12);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: var(--font-body), 'Montserrat', sans-serif;
+    color: var(--text-charcoal);
+    background:
+      radial-gradient(circle at 20% 18%, rgba(193, 140, 114, 0.17), transparent 36%),
+      radial-gradient(circle at 78% 14%, rgba(239, 230, 216, 0.72), transparent 40%),
+      linear-gradient(130deg, var(--bg-champagne) 0%, var(--bg-soft) 100%);
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: rgba(193, 140, 114, 0.28);
+    color: #2d2d2d;
+  }
+}
+
+@layer components {
+  .font-playfair {
+    font-family: var(--font-display), 'Playfair Display', serif;
+  }
+  
+  .font-poppins {
+    font-family: var(--font-body), 'Montserrat', sans-serif;
+  }
+
+  .glass-card {
+    background: var(--card);
+    border: 1px solid var(--stroke);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 18px 48px rgba(40, 19, 8, 0.1);
+    transition: transform 300ms ease, box-shadow 300ms ease, border-color 300ms ease;
+  }
+
+  .glass-card:hover {
+    border-color: rgba(193, 140, 114, 0.26);
+    box-shadow: 0 22px 52px rgba(40, 19, 8, 0.14);
+  }
+
+  .section-shell {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .floating-gradient {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(64px);
+    opacity: 0.52;
+    pointer-events: none;
+    animation: drift 12s ease-in-out infinite alternate;
+  }
+
+  .floating-gradient.delay {
+    animation-delay: 2.4s;
+  }
+
+  .floating-gradient.slow {
+    animation-duration: 16s;
+  }
+
+  .headline-glow {
+    background: linear-gradient(110deg, #2d2d2d 0%, #8e664f 48%, #c18c72 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .page-reveal {
+    animation: pageReveal 620ms cubic-bezier(0.21, 1, 0.3, 1);
+  }
+
+  .dress-grid-card {
+    position: relative;
+    border: 1px solid rgba(45, 45, 45, 0.14);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(245, 237, 228, 0.7));
+    box-shadow: 0 18px 40px rgba(45, 45, 45, 0.1);
+    transition: transform 300ms ease, box-shadow 300ms ease;
+  }
+
+  .dress-grid-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 46px rgba(45, 45, 45, 0.15);
+  }
+
+  .shimmer-line {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shimmer-line::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.65) 50%, transparent 100%);
+    animation: shimmer 4s linear infinite;
+  }
+
+  .luxury-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .luxury-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 35%, transparent 0%, rgba(249, 247, 242, 0.36) 56%, rgba(243, 237, 228, 0.68) 100%);
+  }
+
+  .luxury-soft-light {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(72px);
+    opacity: 0.42;
+  }
+
+  .luxury-soft-light-a {
+    width: 28rem;
+    height: 28rem;
+    top: -7rem;
+    left: -6rem;
+    background: radial-gradient(circle, rgba(193, 140, 114, 0.38), rgba(249, 247, 242, 0.14));
+  }
+
+  .luxury-soft-light-b {
+    width: 24rem;
+    height: 24rem;
+    bottom: -4rem;
+    right: -5rem;
+    background: radial-gradient(circle, rgba(239, 230, 216, 0.88), rgba(249, 247, 242, 0.12));
+  }
+
+  .luxury-float-item {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation-name: luxuryFloat, luxuryFade;
+    animation-timing-function: ease-in-out, ease-in-out;
+    animation-iteration-count: infinite, infinite;
+    animation-direction: alternate, alternate;
+  }
+
+  .luxury-blur-item {
+    filter: blur(1.2px);
+  }
+
+  .luxury-item-glow {
+    position: absolute;
+    inset: 12%;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.95), rgba(255, 220, 203, 0.34), transparent 70%);
+    filter: blur(10px);
+  }
+
+  .luxury-item-shell {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 28px;
+    border: 1px solid rgba(193, 140, 114, 0.26);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.62), rgba(239, 230, 216, 0.28));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.72),
+      0 10px 28px rgba(45, 45, 45, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .luxury-svg {
+    width: 64%;
+    height: 64%;
+    filter: drop-shadow(0 4px 8px rgba(82, 57, 33, 0.12));
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(40px, -25px) scale(1.15);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes luxuryFloat {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(10px, -14px, 0);
+  }
+  100% {
+    transform: translate3d(-8px, 12px, 0);
+  }
+}
+
+@keyframes luxuryFade {
+  0% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.46;
+  }
+  100% {
+    opacity: 0.28;
+  }
+}
+
+@keyframes pageReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .luxury-soft-light-a {
+    width: 18rem;
+    height: 18rem;
+  }
+
+  .luxury-soft-light-b {
+    width: 15rem;
+    height: 15rem;
+  }
+
+  .luxury-float-item {
+    transform: scale(0.78);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .luxury-float-item,
+  .floating-gradient,
+  .shimmer-line::after,
+  .page-reveal {
+    animation: none !important;
+  }
+}
